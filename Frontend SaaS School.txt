@@ -1,0 +1,49 @@
+Frontend SaaS School
+{
+  "name": "school-saas-frontend",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "14.0.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  }
+}
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true
+};
+
+export default nextConfig;
+export default function Home() {
+  const [courses, setCourses] = useState([]);
+
+  async function loadCourses() {
+    const res = await fetch("https://your-backend-url.onrender.com/courses");
+    const data = await res.json();
+    setCourses(data);
+  }
+
+  useEffect(() => {
+    loadCourses();
+  }, []);
+
+  return (
+    <div style={{ padding: 20 }}>
+      <h1>Plateforme Éducative</h1>
+      <h2>Cours disponibles :</h2>
+
+      <ul>
+        {courses.map(c => (
+          <li key={c.id}>
+            {c.title} — {c.teacher}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
